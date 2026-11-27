@@ -1,0 +1,16 @@
+# Lista de inclusão: um arquivo novo exige revisão antes de ser liberado.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/docs/
+!/docs/proveniencia.md
+!/docs/arquitetura.md
+!/sketches/
+!/sketches/dtsu666-rtu-study/
+!/sketches/dtsu666-rtu-study/dtsu666-rtu-study.ino
+!/sketches/esp07-serial-passthrough/
+!/sketches/esp07-serial-passthrough/esp07-serial-passthrough.ino
+!/media/
+!/media/capa.webp
+!/media/reflexao-sobre-o-tunel.webp
