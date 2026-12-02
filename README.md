@@ -1,27 +1,21 @@
 # Gateway Modbus
 
-Eu queria saber se dois dataloggers SolarView uBox reaproveitados podiam levar uma conversa Modbus de um trecho RS485 a outro sem que eu precisasse passar um cabo comprido. O teste entre um WEG SIW500H e um ED100 fez algumas leituras chegarem ao portal, mas perdeu muitas respostas. A ideia original não ficou confiável. A experiência acabou servindo para outra coisa: fazer a leitura ou executar a operação junto do equipamento e usar a rede para pedir o trabalho e acompanhar o resultado.
+Depois do túnel, eu não queria que cada pedido e cada resposta tivessem de cruzar a rede dentro do prazo de uma conversa RS485. Coloquei a consulta no ESP8266 perto do equipamento. Ele podia ler em ciclos por Modbus RTU, espelhar o último resultado em registradores Modbus TCP e deixar o computador buscá-lo quando precisasse. O Python podia arquivar o que recebia; não era ele que iniciava cada transação no barramento do medidor.
 
-![Montagem do ensaio do túnel TCP, com o ED100 e um módulo ligado na bancada](media/capa.webp)
-
-## O que está aqui
-
-| Sketch | O que eu estava testando |
+| Equipamento | O que ficou no acervo |
 | --- | --- |
-| [dtsu666-rtu-study](sketches/dtsu666-rtu-study/dtsu666-rtu-study.ino) | Leitura Modbus RTU de um CHINT DTSU666: montar o quadro, calcular o CRC e manter a depuração em outra porta serial. |
-| [esp07-serial-passthrough](sketches/esp07-serial-passthrough/esp07-serial-passthrough.ino) | Rascunho atribuído no cabeçalho ao Manus AI. Repassa bytes entre a UART do hardware e uma serial por software, sem rede. |
+| [CHINT DTSU666](devices/dtsu666/README.md) | Estudo RTU, [firmware de aquisição](devices/dtsu666/firmware/dtsu666_tcp/dtsu666_tcp.ino), [sonda do espelho](devices/dtsu666/collectors/tcpdata.py) e [coletor CSV](devices/dtsu666/collectors/tcpdata2.py). |
+| [WEG MMW03](devices/mmw03/README.md) | [Firmware de espelho](devices/mmw03/firmware/mmw03/mmw03.ino), [coletor CSV](devices/mmw03/collectors/data.py), [sonda de diagnóstico](devices/mmw03/collectors/status.py) e [análise offline](devices/mmw03/analysis/README.md). |
+| [PEXTRON URP6000](devices/urp6000/README.md) | Quatro gerações do firmware, [loggers históricos](devices/urp6000/python-loggers/) e [painel](devices/urp6000/web-dashboard/README.md). O Tank v6 foi usado na instalação; as medidas alimentaram o [Grid Export Lab](https://github.com/akioShaolin/grid-export-lab). |
 
-As duas pastas usam a convenção da Arduino IDE: a pasta tem o mesmo nome que o arquivo `.ino`. Os sketches usam o core Arduino para ESP8266, com `SoftwareSerial` e `Ticker`. O SolarView tem um transceptor RS485 externo à UART; os comentários são históricos e não substituem a conferência do circuito. As limitações e os nomes de origem estão na [proveniência](docs/proveniencia.md).
+São experimentos por equipamento, não um firmware unificado. A seleção de blocos está no firmware; a memória retém o quadro mais recente, não um histórico. O [protótipo Meter Smart Gateway](prototypes/meter-smart-gateway/README.md) foi uma tentativa de pensar a etapa seguinte: ler um medidor real e apresentar outro ao equipamento que esperava um mapa diferente. A tradução entre fabricantes não foi concluída.
 
-## Onde o trabalho continuou
+## Estudos e fronteiras
 
-- [Túnel RTU sobre TCP — Grid Export Lab](https://github.com/akioShaolin/grid-export-lab/tree/main/01-rtu-tcp-tunnel): um uBox recebia o pedido serial do logger e outro entregava o mesmo quadro ao inversor. O TCP carregava um envelope próprio; não era Modbus TCP padrão.
-- [Gateway de comandos — Grid Export Lab](https://github.com/akioShaolin/grid-export-lab/tree/main/03-inverter-gateway): em vez de esperar um quadro pronto, o ESP8266 interpretava comandos em texto e iniciava operações Modbus RTU. A segunda versão colocou os pedidos em fila e incorporou leituras de retorno.
+- [dtsu666-rtu-study](sketches/dtsu666-rtu-study/dtsu666-rtu-study.ino) e [esp07-serial-passthrough](sketches/esp07-serial-passthrough/esp07-serial-passthrough.ino) são estudos preliminares, sem serviço de rede.
+- [Túnel RTU sobre TCP](https://github.com/akioShaolin/tunel-rtu-tcp) transportava um quadro decidido pelo mestre externo. Não é Modbus TCP padrão. Uma [cópia histórica](https://github.com/akioShaolin/grid-export-lab/tree/c7c7674dc12fce81c1b2ef3026a0012d55c28e2d/01-rtu-tcp-tunnel) continua no Grid Export Lab.
+- [Gateway de comandos](https://github.com/akioShaolin/grid-export-lab/tree/c7c7674dc12fce81c1b2ef3026a0012d55c28e2d/03-inverter-gateway): `station` executava escritas locais a pedido; `station2` acrescentou fila e pedidos de leitura de retorno. Nenhum dos dois fazia aquisição independente.
 
-O acompanhamento remoto de medidores foi outro desdobramento. Os estudos `21.dtsu666TCP` e `26.mmw03TCP` ficam reservados para artigos próprios e não acompanham este acervo. Veja a [arquitetura](docs/arquitetura.md) para entender o que mudou de um arranjo para outro.
+Comece pela [arquitetura](docs/arquitetura.md), pela [cronologia](docs/cronologia.md) e pela [proveniência](docs/proveniencia.md). Confira [limitações](docs/limitacoes.md) e [política de dados](docs/dados.md) antes de reutilizar o material. As fontes preservam defeitos históricos. Os modelos de configuração são exemplos; mantenha o laboratório isolado, sem expor serviços ou usá-los como proteção de instalação.
 
-Estes sketches são registros de experimentos, não firmware de produção. O ensaio não demonstrou que uma rede sem fio pudesse assumir sozinha o controle de injeção de energia. Para isso, o comportamento na perda de comunicação e as proteções independentes precisam fazer parte do sistema.
-
-## Licença
-
-[MIT](LICENSE) — Pedro Akio Sakuma, 2025-2026.
+[Licença MIT](LICENSE) — Pedro Akio Sakuma, 2025-2026. Dependências externas não estão inclusas.

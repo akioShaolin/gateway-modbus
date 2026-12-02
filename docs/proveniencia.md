@@ -1,14 +1,14 @@
-# Proveniência dos arquivos
+# Proveniência
 
-| Arquivo histórico | Caminho público |
+| Origem histórica | Cópia ou referência |
 | --- | --- |
-| `7.dtsu666/7.dtsu666.ino` | `sketches/dtsu666-rtu-study/dtsu666-rtu-study.ino` |
-| `11.esp07_modbus_gateway/11.esp07_modbus_gateway.ino` | `sketches/esp07-serial-passthrough/esp07-serial-passthrough.ino` |
-| Foto da montagem | `media/capa.webp` |
-| Conversa sobre o comportamento do túnel TCP | `media/reflexao-sobre-o-tunel.webp` |
+| `7.dtsu666/7.dtsu666.ino` | Estudo em `sketches/dtsu666-rtu-study/`. Idêntico após normalização de fim de linha. |
+| `11.esp07_modbus_gateway/` | `sketches/esp07-serial-passthrough/`. Preserva o crédito a Manus AI; a UART efetivamente usada para transmitir não coincide com todos os comentários. |
+| `21.dtsu666TCP/21.dtsu666TCP.ino` | `devices/dtsu666/firmware/dtsu666_tcp/dtsu666_tcp.ino`: renomeado para convenção Arduino e sanitizado. |
+| `py4.ModbusTCP/` do acervo irmão do túnel | `devices/dtsu666/collectors/`: endereços de exemplo; sem os CSVs originais. |
+| `26.mmw03TCP/` | [`devices/mmw03/`](../devices/mmw03/README.md): `mmw03.ino`, `data.py` e `status.py`. As três fontes da segunda cópia privada são idênticas byte a byte às da primeira; não há outra variante de firmware ou coletor nessa cópia. Nenhum CSV foi importado. |
+| `01-urp6000-monitor/` do Grid Export Lab | `devices/urp6000/`: 33 arquivos transferidos inicialmente com verificação de SHA-256. Na revisão de publicação, o endereço usado pela sonda de rota do painel foi substituído por um exemplo de documentação. [Árvore pública histórica](https://github.com/akioShaolin/grid-export-lab/tree/1806a7f7340423ae79e41c6a430d4f814a99704f/01-urp6000-monitor). |
+| Protótipo de papéis e espelhamento | [Meter Smart Gateway](../prototypes/meter-smart-gateway/README.md): nome neutro adotado no arquivo público. Os nomes originais e hashes constam do inventário local privado. |
+| Firmwares de comando do inversor | [Referência fixa no Grid Export Lab](https://github.com/akioShaolin/grid-export-lab/tree/c7c7674dc12fce81c1b2ef3026a0012d55c28e2d/03-inverter-gateway), sem duplicação. |
 
-Os dois sketches mantêm o comportamento histórico, incluindo o crédito a Manus AI no segundo. Os nomes mudaram para facilitar a leitura e a abertura pela Arduino IDE. Os originais ficam fora do repositório público.
-
-O estudo do DTSU666 tem um conjunto fixo de leituras da variante ensaiada; não é um mapa universal para aparelhos vendidos com esse nome. O outro rascunho tem uma divergência de documentação: o objeto chamado `RS485Serial` é a serial por software, mas o ramo que habilita a transmissão pelo transceptor escreve na UART de hardware (`Serial`). O `Serial.flush()` espera por essa mesma UART, não pela `SoftwareSerial`. A volta escreve em `RS485Serial`. Os comentários de pinagem e as definições também divergem. É material de estudo, não uma instrução de cabeamento ou uma validação em bancada.
-
-As duas imagens são cópias WebP sem metadados pessoais. Configuração de rede, vídeo histórico, capturas de campo brutas, logs, fontes já canônicas e experimentos reservados não fazem parte desta pasta.
+Os originais não foram alterados. A sanitização troca credenciais e rede por exemplos sem reescrever algoritmos, tipos ou parâmetros de comunicação do barramento. O Tank v6 foi confirmado como firmware de aquisição na instalação; isso não identifica a compilação do binário ou a revisão do coletor Python usada em campo.
